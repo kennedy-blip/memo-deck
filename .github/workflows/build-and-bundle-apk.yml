@@ -1,0 +1,33 @@
+name: Build and bundle MEMO-DECK
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  web-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject TypeScript before dependency installation
+        run: node scripts/check-no-typescript.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Recheck TypeScript gate
+        run: node scripts/check-no-typescript.mjs
+      - name: Unit tests
+        run: npm test
+      - name: Build web app
+        run: npm run build
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: memo-deck-web-dist
+          path: dist/
