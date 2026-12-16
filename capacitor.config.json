@@ -1,0 +1,6 @@
+{
+  "appId": "com.memodeck.app",
+  "appName": "MEMO-DECK",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
